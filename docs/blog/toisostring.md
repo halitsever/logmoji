@@ -99,9 +99,9 @@ logmoji's `timestamp` option prefixes each line with the time in brackets. The f
 | --- | --- | --- |
 | `"iso"` (default) | `toISOString()` | `[2026-11-28T11:12:05.271Z]` |
 | `"locale"` | `toLocaleString()` | `[11/28/2026, 2:12:05 PM]` |
-| `"unix"` | `String(Date.now())` | `[1795864325308]` |
+| `"unix"` | `Math.floor(Date.now() / 1000)` | `[1795864325]` |
 
-Two things to know. An unknown `dateFormat` falls back to ISO. And `"unix"` gives milliseconds, not the seconds most tools mean by a Unix timestamp.
+Two things to know. An unknown `dateFormat` falls back to ISO. And `"unix"` gives whole seconds, like `date +%s`. logmoji 1.3.0 printed milliseconds here.
 
 ```js
 const createLogger = require("logmoji");

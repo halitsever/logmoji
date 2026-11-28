@@ -6,5 +6,6 @@
     "outDir": "types",
     "declarationMap": true
   },
-  "include": ["src/**/*.js"]
+  "include": ["src/**/*.js"],
+  "exclude": ["src/tests"]
 }

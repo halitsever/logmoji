@@ -1,5 +1,44 @@
 const VALID_LEVELS = ["silly", "debug", "log", "info", "success", "warn", "warning", "fail", "alert", "error", "crit"];
 
+/** Pictographs, flags and keycaps. `\p{Emoji}` alone also matches plain digits, `#` and `*`. */
+const EMOJI_REGEX = /\p{Extended_Pictographic}|\p{Regional_Indicator}{2}|[#*0-9]\uFE0F?\u20E3/u;
+
+const warned = new Set();
+
+/** Warns once per process, so a bad `LOG_LEVEL` does not repeat for every logger created from it. */
+const warnOnce = (message) => {
+  if (warned.has(message)) return;
+  warned.add(message);
+  process.emitWarning(message, { code: "LOGMOJI_UNKNOWN_LEVEL" });
+};
+
+/**
+ * @param {any} minLevel
+ * @returns {string|null}
+ */
+const normalizeMinLevel = (minLevel) => {
+  if (minLevel === undefined || minLevel === null || minLevel === "") return null;
+  if (VALID_LEVELS.includes(minLevel)) return minLevel;
+  warnOnce(`logmoji: ignoring unknown minLevel "${minLevel}", no minimum level is applied. Valid levels: ${VALID_LEVELS.join(", ")}`);
+  return null;
+};
+
+/**
+ * @param {any} levels
+ * @returns {string[]|null}
+ */
+const normalizeLevels = (levels) => {
+  if (!Array.isArray(levels) || levels.length === 0) return null;
+  const known = levels.filter((l) => VALID_LEVELS.includes(l));
+  const unknown = levels.filter((l) => !VALID_LEVELS.includes(l));
+  if (unknown.length > 0) {
+    const names = unknown.map((l) => `"${l}"`).join(", ");
+    const effect = known.length > 0 ? `keeping ${known.join(", ")}` : "the levels option is off";
+    warnOnce(`logmoji: ignoring unknown levels ${names}, ${effect}. Valid levels: ${VALID_LEVELS.join(", ")}`);
+  }
+  return known.length > 0 ? known : null;
+};
+
 /**
  * Builds and validates runtime logger configuration.
  */
@@ -11,8 +50,8 @@ class ConfigClass {
    * @param {boolean} [params.disablePrefixText=false] Hides textual level prefixes.
    * @param {Object} [params.logSymbols] Custom emoji symbols by level.
    * @param {Object} [params.logColors] Custom ANSI color codes by level.
-   * @param {string} [params.minLevel] Minimum log level to output — levels below this are suppressed.
-   * @param {string[]} [params.levels] Explicit allowlist of log levels to output. Takes precedence over minLevel.
+   * @param {string} [params.minLevel] Minimum log level to output. An unknown name is ignored with a warning.
+   * @param {string[]} [params.levels] Allowlist of levels to output, takes precedence over minLevel. Unknown names are ignored with a warning.
    */
   constructor({ timestamp, dateFormat, disablePrefixText, logSymbols, logColors, minLevel, levels }) {
     const defaultColors = {
@@ -35,8 +74,8 @@ class ConfigClass {
       dateFormat: ["iso", "locale", "unix"].includes(dateFormat) ? dateFormat : "iso",
       isLoggingDisabled: process.env.LOGMOJI_DISABLE === "true",
       disablePrefixText: disablePrefixText || false,
-      minLevel: minLevel || null,
-      allowedLevels: Array.isArray(levels) && levels.length > 0 ? levels.filter((l) => VALID_LEVELS.includes(l)) : null,
+      allowedLevels: normalizeLevels(levels),
+      minLevel: normalizeMinLevel(minLevel),
       logSymbols: {
         success: this.validateEmoji(logSymbols?.success) || "✅",
         fail: this.validateEmoji(logSymbols?.fail) || "📛",
@@ -74,8 +113,7 @@ class ConfigClass {
    * @returns {string|null}
    */
   validateEmoji(emoji) {
-    const emojiRegex = /\p{Emoji}/u;
-    return emojiRegex.test(emoji) ? emoji : null;
+    return typeof emoji === "string" && EMOJI_REGEX.test(emoji) ? emoji : null;
   }
 
   /**

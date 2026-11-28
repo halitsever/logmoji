@@ -76,13 +76,13 @@ Browsers have no stderr. [MDN](https://developer.mozilla.org/en-US/docs/Web/API/
 
 ## Color codes in files
 
-One logmoji detail shows up the moment you redirect. Each line starts with an ANSI color code and ends with a reset code, whether or not the output is a terminal. In `err.log` above, `cat -v` shows them:
+One logmoji 1.3.0 detail shows up the moment you redirect. Each line started with an ANSI color code and ended with a reset code, whether or not the output was a terminal. In `err.log` above, `cat -v` shows them:
 
 ```text
 ^[[33m[2026-11-28T11:11:23.704Z] ... Warn: cache miss rate is high ^[[0m
 ```
 
-logmoji does not check `process.stderr.isTTY` and does not read `NO_COLOR`, so files and pipes get the codes too. If that matters, set `LOGMOJI_DISABLE=true` for runs that write to files, or use a logger that checks the stream. The [console log colors post](/blog/console-log-colors-node) shows the TTY check.
+Releases after 1.3.0 check `process.stderr.isTTY` for `warn` and `error` lines and read `NO_COLOR`, so redirected output stays plain. On 1.3.0, set `LOGMOJI_DISABLE=true` for runs that write to files. The [console log colors post](/blog/console-log-colors-node) shows the TTY check.
 
 ## When to use which
 

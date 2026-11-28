@@ -90,7 +90,7 @@ In development, pino's `pino-pretty` turns the same stream back into readable te
 
 Structured logs pay off when something other than a person reads them: a log service, a dashboard, an alert. For a CLI tool, a build script or local debugging, a readable line is what you want.
 
-That is the job logmoji does. It formats a line for a terminal, with a color, an emoji, a level label and an optional context, and passes it to `console.info`, `console.warn` or `console.error` ([src/index.js](https://github.com/halitsever/logmoji/blob/main/src/index.js)). It does not produce JSON and is not meant to feed a log pipeline. It also writes its color codes even when the output is a file or a pipe, which makes its output harder to parse later, as the [pm2 logs post](/blog/pm2-logs) shows. Use it where a person watches the output and pino or winston where a machine collects it.
+That is the job logmoji does. It formats a line for a terminal, with a color, an emoji, a level label and an optional context, and passes it to `console.info`, `console.warn` or `console.error` ([src/index.js](https://github.com/halitsever/logmoji/blob/main/src/index.js)). It does not produce JSON and is not meant to feed a log pipeline. Its color codes only go to a terminal, but the text format is still made for reading, not parsing: the [pm2 logs post](/blog/pm2-logs) shows what lands in a log file. Use it where a person watches the output and pino or winston where a machine collects it.
 
 ## FAQ
 

@@ -4,6 +4,12 @@
   "description": "Node.js logger that prints each line with an emoji, log levels, console log colors, timestamps and context loggers.",
   "main": "src/index.js",
   "types": "types/index.d.ts",
+  "files": [
+    "src",
+    "types",
+    "!src/tests",
+    "!types/tests"
+  ],
   "exports": {
     ".": {
       "require": "./src/index.js",

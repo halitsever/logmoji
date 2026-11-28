@@ -17,13 +17,15 @@ keyword: "emoji logs"
 
 Each logmoji line is built in this order, from `src/index.js`:
 
-1. the level's ANSI color code,
+1. the level's ANSI color code, when the output is a terminal,
 2. the timestamp, if `timestamp` is on,
 3. the level's emoji,
 4. the label, such as `Info:`, unless `disablePrefixText` is on,
 5. the context label from `createContext`, if any,
-6. your arguments, passed to the console unchanged,
-7. the reset code `\x1b[0m`.
+6. your arguments, formatted the way `console.log` formats them,
+7. the reset code `\x1b[0m`, again only on a terminal.
+
+The whole line goes to the console as one string.
 
 ```javascript
 const logger = require("logmoji")({ timestamp: true });

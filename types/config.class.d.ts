@@ -10,8 +10,8 @@ declare class ConfigClass {
      * @param {boolean} [params.disablePrefixText=false] Hides textual level prefixes.
      * @param {Object} [params.logSymbols] Custom emoji symbols by level.
      * @param {Object} [params.logColors] Custom ANSI color codes by level.
-     * @param {string} [params.minLevel] Minimum log level to output — levels below this are suppressed.
-     * @param {string[]} [params.levels] Explicit allowlist of log levels to output. Takes precedence over minLevel.
+     * @param {string} [params.minLevel] Minimum log level to output. An unknown name is ignored with a warning.
+     * @param {string[]} [params.levels] Allowlist of levels to output, takes precedence over minLevel. Unknown names are ignored with a warning.
      */
     constructor({ timestamp, dateFormat, disablePrefixText, logSymbols, logColors, minLevel, levels }: {
         timestamp?: boolean;
@@ -27,8 +27,8 @@ declare class ConfigClass {
         dateFormat: "iso" | "locale" | "unix";
         isLoggingDisabled: boolean;
         disablePrefixText: boolean;
-        minLevel: string;
         allowedLevels: string[];
+        minLevel: string;
         logSymbols: {
             success: string;
             fail: string;
