@@ -45,7 +45,7 @@ A value is accepted when it looks like an ANSI color code: `\x1b[`, one or more 
 | `silly` | `\x1b[2m` | dim |
 | `info`, `log` | `\x1b[0m` | terminal default |
 
-## ANSI codes the picker uses
+## ANSI escape codes the picker uses
 
 | Codes | Meaning |
 | --- | --- |
@@ -55,6 +55,18 @@ A value is accepted when it looks like an ANSI color code: `\x1b[`, one or more 
 | `0` | reset to the terminal default |
 
 Codes combine with a semicolon, so `\x1b[1;31m` is bold red. The 256-color form `\x1b[38;5;208m` also passes logmoji's check if your terminal supports it.
+
+The picker sets foreground colors only. A background color uses codes `40` to `47`, or `100` to `107` for the bright versions, and logmoji accepts those too: `\x1b[1;37;41m` is bold white text on a red background.
+
+## The same codes in plain console.log
+
+Without a logger, put the code before the text and the reset after it. The `%s` is replaced by the next argument:
+
+```javascript
+console.log("\x1b[31m%s\x1b[0m", "error");
+```
+
+In the browser, the usual way to style the DevTools console is `%c` with CSS instead: `console.log("%cerror", "color: red")`.
 
 ## Colors in files and pipes
 
