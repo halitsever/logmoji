@@ -59,11 +59,11 @@ logger.info("Server listening on port", 3000);
 logger.error("Database connection failed", err);
 ```
 
-Arguments are passed through to the console unchanged, so objects and errors print the same way they do with `console.log`.
+Arguments are formatted with Node's `util.format`, the function behind `console.log`, so objects and errors print the same way they do there.
 
 ## How a line is built
 
-Each call writes the level's ANSI color, an optional timestamp, the level's emoji, a label such as `Info:`, an optional context label, then your arguments, and finally a color reset. The 11 levels map to console methods:
+Each call writes one line: an optional timestamp, the level's emoji, a label such as `Info:`, an optional context label, then your arguments. On a terminal the line is wrapped in the level's ANSI color and a reset. Files and pipes get plain text, and `NO_COLOR` and `FORCE_COLOR` are respected. The 11 levels map to console methods:
 
 | Console method  | Levels                    |
 | --------------- | ------------------------- |

@@ -96,7 +96,7 @@ Useful for a `--verbose` flag in a CLI.
 
 debug filters by where a message comes from. [Log levels](/blog/log-level-hierarchy) filter by how severe it is. They answer different questions and work well together: levels for what production keeps, debug namespaces for digging into one module.
 
-logmoji has neither namespaces nor an environment switch per module. Its closest tools are `createContext` labels, which add a prefix such as `db > pool`, and the `levels` and `minLevel` options. Be careful with those two in logmoji 1.3.0: a `levels` list that contains only unknown names silences every line, and an unknown `minLevel` turns filtering off instead of failing. Use the exact names from the [usage page](/usage).
+logmoji has neither namespaces nor an environment switch per module. Its closest tools are `createContext` labels, which add a prefix such as `db > pool`, and the `levels` and `minLevel` options. A misspelled name in either option is ignored with one `LOGMOJI_UNKNOWN_LEVEL` warning, so check stderr for it after a change. In logmoji 1.3.0 a `levels` list of only unknown names silenced every line, and an unknown `minLevel` turned filtering off without a word. The exact names are on the [usage page](/usage).
 
 ## FAQ
 

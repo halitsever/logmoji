@@ -1,6 +1,6 @@
 export = formatDate;
 /**
- * Returns current date-time in the specified format enclosed with brackets.
+ * Returns current date-time in the specified format enclosed with brackets. `unix` is in seconds.
  *
  * @param {'iso'|'locale'|'unix'} [format='iso']
  * @returns {string}

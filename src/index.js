@@ -1,3 +1,4 @@
+const { formatWithOptions } = require("util");
 const ConfigClass = require("./config.class");
 const formatDate = require("./utils/format-date");
 
@@ -46,8 +47,8 @@ const formatDate = require("./utils/format-date");
  * @property {boolean} [disablePrefixText=false] Hides textual level prefixes such as "Info:".
  * @property {LogSymbols} [logSymbols] Custom emoji symbols for each log level.
  * @property {LogColors} [logColors] Custom ANSI escape code colors for each log level.
- * @property {LogLevel} [minLevel] Minimum log level to output. Levels below this are suppressed.
- * @property {LogLevel[]} [levels] Explicit allowlist of levels to output. Takes precedence over minLevel.
+ * @property {LogLevel} [minLevel] Minimum log level to output. Levels below this are suppressed. An unknown name is ignored with a warning.
+ * @property {LogLevel[]} [levels] Explicit allowlist of levels to output. Takes precedence over minLevel. Unknown names are ignored with a warning.
  */
 
 /**
@@ -69,8 +70,19 @@ const formatDate = require("./utils/format-date");
  * @typedef {LoggerMethods & { createContext: (context: string) => Logger }} Logger
  */
 
-// Ordered from least to most severe — used for minLevel filtering.
+// Ordered from least to most severe, used for minLevel filtering.
 const LEVEL_ORDER = ["silly", "debug", "log", "info", "success", "warn", "warning", "fail", "alert", "error", "crit"];
+
+// console.warn and console.error write to stderr.
+const STDERR_LEVELS = new Set(["fail", "warn", "warning", "alert", "error", "crit"]);
+
+/** FORCE_COLOR wins as in Node; otherwise color only reaches a terminal, so files and pipes stay plain. */
+const colorEnabled = (stream) => {
+  const { FORCE_COLOR, NO_COLOR } = process.env;
+  if (FORCE_COLOR !== undefined) return FORCE_COLOR !== "0" && FORCE_COLOR !== "false";
+  if (NO_COLOR) return false;
+  return Boolean(stream && stream.isTTY);
+};
 
 /**
  * Creates a logger instance with configured symbols, colors and output behavior.
@@ -117,15 +129,16 @@ const createLogger = (params) => {
       debug: console.log,
       silly: console.log,
     };
+    const stream = STDERR_LEVELS.has(level) ? process.stderr : process.stdout;
+    const color = colorEnabled(stream) ? logColors[level] : "";
 
-    const timestamp = config.timestamp ? formatDate(config.dateFormat) : "";
+    const timestamp = config.timestamp ? `${formatDate(config.dateFormat)} ` : "";
+    const label = config.disablePrefixText ? "" : ` ${level.charAt(0).toUpperCase()}${level.slice(1)}:`;
     const contextPrefix = context ? ` ${context}` : "";
 
-    logFunction[level](
-      `${logColors[level]}${timestamp} ${logSymbols[level]}${config.disablePrefixText ? "" : " " + level.charAt(0).toUpperCase() + level.slice(1) + ":"}${contextPrefix}`,
-      ...args,
-      logColors.clear,
-    );
+    // One string per line, so the reset code does not become a separate argument with a space before it.
+    const line = formatWithOptions({ colors: color !== "" }, "%s", `${timestamp}${logSymbols[level]}${label}${contextPrefix}`, ...args);
+    logFunction[level](color ? `${color}${line}${logColors.clear}` : line);
   };
 
   /**

@@ -25,26 +25,26 @@ const logger = require("logmoji")({
 
 logger.success("You did it!");
 
-// Output:  🗣️ You did it
+// Output: 🗣️ Success: You did it!
 ```
 
 ## Available Log Functions
 
 ```javascript
 logger.success("You did it!");
-// Output:  ✅ You did it
+// Output: ✅ Success: You did it!
 
-logger.fail("You're suck!");
-// Output:  📛 You're suck
+logger.fail("Build failed!");
+// Output: 📛 Fail: Build failed!
 
 logger.error("Oh crap!");
-// Output: 🚨 Oh crap!
+// Output: 🚨 Error: Oh crap!
 
 logger.warn("Oops!");
-// Output: 🟠 Oops!
+// Output: 🟠 Warn: Oops!
 
 logger.warning("Heads up!");
-// Output: ⚠️ Heads up!
+// Output: ⚠️ Warning: Heads up!
 
 logger.info("FYI");
 // Output: 📄 Info: FYI
@@ -122,4 +122,13 @@ logger.info("hidden");   // hidden
 logger.error("shown");   // shown
 ```
 
-If both `levels` and `minLevel` are set, `levels` takes precedence. The [log level hierarchy](/blog/log-level-hierarchy) post compares this order with pino and winston.
+If both `levels` and `minLevel` are set, `levels` takes precedence.
+
+## Unknown level names
+
+A name that is not one of the 11 levels is ignored, and logmoji prints one warning through `process.emitWarning` with the code `LOGMOJI_UNKNOWN_LEVEL`. An unknown `minLevel` applies no minimum. A `levels` list keeps its valid names, and when none are valid the list is ignored as if it was not set. Either way the logger keeps printing instead of going silent.
+
+```javascript
+const logger = require("logmoji")({ minLevel: "verbose" });
+// (node:1234) [LOGMOJI_UNKNOWN_LEVEL] Warning: logmoji: ignoring unknown minLevel "verbose", no minimum level is applied. Valid levels: silly, debug, log, info, success, warn, warning, fail, alert, error, crit
+``` The [log level hierarchy](/blog/log-level-hierarchy) post compares this order with pino and winston.

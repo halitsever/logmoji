@@ -59,11 +59,11 @@ type LoggerConfig = {
      */
     logColors?: LogColors;
     /**
-     * Minimum log level to output. Levels below this are suppressed.
+     * Minimum log level to output. Levels below this are suppressed. An unknown name is ignored with a warning.
      */
     minLevel?: LogLevel;
     /**
-     * Explicit allowlist of levels to output. Takes precedence over minLevel.
+     * Explicit allowlist of levels to output. Takes precedence over minLevel. Unknown names are ignored with a warning.
      */
     levels?: LogLevel[];
 };

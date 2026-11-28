@@ -108,13 +108,13 @@ or the system's logrotate, set up with `sudo pm2 logrotate -u user`.
 
 ## Color codes in the files
 
-The log files are plain files, not terminals, but logmoji 1.3.0 writes its ANSI color codes anyway. The raw error file looked like this, with each escape sequence shown as `<ESC>`:
+The log files are plain files, not terminals, but logmoji 1.3.0 wrote its ANSI color codes anyway. The raw error file looked like this, with each escape sequence shown as `<ESC>`:
 
 ```text
 2026-11-28T11:12:53: <ESC> [emoji] Error: tick failed 2 <ESC>
 ```
 
-`pm2 logs` strips nothing, so most terminals render them as colors and other tools show them as noise. Set `LOGMOJI_DISABLE=true` in production to drop logmoji output entirely, or use a logger that checks `isTTY` for apps whose logs are kept.
+`pm2 logs` strips nothing, so most terminals render them as colors and other tools show them as noise. Releases after 1.3.0 check `isTTY` and `NO_COLOR` and write plain lines to pm2's files. On 1.3.0, which ignores `NO_COLOR`, use `LOGMOJI_DISABLE=true` to drop logmoji output entirely.
 
 ## FAQ
 

@@ -58,7 +58,7 @@ Codes combine with a semicolon, so `\x1b[1;31m` is bold red. The 256-color form 
 
 ## Colors in files and pipes
 
-logmoji writes the codes whatever the output is. When you redirect a script to a file, the file contains sequences like `[31m`. To keep a file clean, turn logging off with `LOGMOJI_DISABLE=true`, or log through a library that checks for a terminal. [How to add color to console.log in Node.js](/blog/console-log-colors-node) shows the `isTTY` check, `NO_COLOR` and Node's built-in `util.styleText`.
+logmoji writes the codes only when the stream is a terminal, so a script redirected to a file or piped to `grep` gets plain text. A non-empty `NO_COLOR` turns colors off in the terminal too, and `FORCE_COLOR=1` keeps them in a pipe, for example into `less -R`. logmoji 1.3.0 wrote the codes everywhere, and files ended up with sequences like `[31m`. [How to add color to console.log in Node.js](/blog/console-log-colors-node) shows the `isTTY` check, `NO_COLOR` and Node's built-in `util.styleText`.
 
 ## Start with logmoji
 

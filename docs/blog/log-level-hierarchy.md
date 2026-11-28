@@ -75,7 +75,7 @@ A common pattern is to read the threshold from an environment variable, so the s
 const logger = require("logmoji")({ minLevel: process.env.LOG_LEVEL || "info" });
 ```
 
-Check the value you pass. In logmoji, a `minLevel` that is not one of the 11 names turns filtering off and every level prints. pino rejects an unknown level name when the logger is created.
+Check the value you pass. In logmoji, a `minLevel` that is not one of the 11 names is ignored: every level prints and logmoji emits one `LOGMOJI_UNKNOWN_LEVEL` warning naming the valid levels. logmoji 1.3.0 ignored it without the warning. pino rejects an unknown level name when the logger is created.
 
 ## Writing your own threshold check
 

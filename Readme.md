@@ -36,10 +36,10 @@ Usage:
 const logger = require("logmoji")({ timestamp: false });
 
 logger.success("You did it!");
-// Success: ✅ You did it
+// ✅ Success: You did it!
 ```
 
-Each level prints in its own console log color, green for success and red for errors. Change them with the `logColors` option described in the [configuration docs](https://projects.halit.org/logmoji/config.html).
+Each level prints in its own console log color, green for success and red for errors. Colors are only written to a terminal: files and pipes get plain text, `NO_COLOR` turns them off and `FORCE_COLOR` turns them on. Change them with the `logColors` option described in the [configuration docs](https://projects.halit.org/logmoji/config.html).
 
 <a align="center" href="https://github.com/halitsever/logmoji/issues">
 <img src="https://halitsever-api.vercel.app/api/issue"/>

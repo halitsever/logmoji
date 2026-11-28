@@ -85,7 +85,7 @@ logger.info("cyan line");
 logger.error("bold red line");
 ```
 
-Values must match the pattern of a color code (`\x1b[` digits, optional `;digits`, then `m`); anything else falls back to the default color. logmoji writes the reset code after every line. It does not check `isTTY` or `NO_COLOR`, so the codes also reach files and pipes. The defaults are listed on the [configuration page](/config).
+Values must match the pattern of a color code (`\x1b[` digits, optional `;digits`, then `m`); anything else falls back to the default color. logmoji writes the reset code after every line. It only colors output when the stream is a terminal and `NO_COLOR` is not set, and `FORCE_COLOR` turns colors back on for a pipe. logmoji 1.3.0 skipped those checks, so its codes also reached files and pipes. The defaults are listed on the [configuration page](/config).
 
 To pick codes without memorising the table, use the [console log colors picker](/console-log-colors/): choose a color for each level, see the preview and copy the `logColors` object.
 
