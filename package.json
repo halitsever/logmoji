@@ -55,7 +55,7 @@
     "console-colors",
     "console-log-colors"
   ],
-  "author": "Halit Sever <halitsever@protonmail.com>",
+  "author": "Halit Sever <halitsever@protonmail.com> (https://www.halit.org)",
   "license": "MIT",
   "devDependencies": {
     "@types/node": "^26.6.6",
