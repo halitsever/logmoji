@@ -1,7 +1,5 @@
 <p align="center" class="logo-section">
-<img src="https://i.ibb.co/gvD8wP1/Vulcan-Salute-Medium-Skin-Tone.png" height="80" width="80" alt="Logmoji logo"/>
-</br>
-<img src="https://halitsever-api.vercel.app/api/repo-title?title=Logmoji">
+<img src="assets/readme-banner.webp" width="100%" alt="Logmoji: Node.js logger with emoji and colors"/>
 
 <p align="center">
 Node.js logger that prints each line with an emoji, log levels, console log colors, timestamps and context loggers <br>
