@@ -58,7 +58,7 @@
   "author": "Halit Sever <halitsever@protonmail.com> (https://www.halit.org)",
   "license": "MIT",
   "devDependencies": {
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.12",
     "jest": "^30.5.2",
     "typescript": "^5.9.3",
     "vitepress": "^1.6.4"
