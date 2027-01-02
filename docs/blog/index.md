@@ -10,7 +10,7 @@ description: "Guides to logging in Node.js: log levels, pino and winston, struct
 
 ## [What each log level means and when to use it](/blog/log-levels-explained)
 
-Log levels explained: what debug, info, warn, error and fatal mean, the syslog and npm level sets, which level to pick for a message, and a Node.js example.
+Pick a logger and a level to see which messages print. Log levels in Python, pino, winston, Log4j, .NET, Go and syslog, with defaults and when to use each.
 
 ## [Setting up the pino logger in a Node.js app](/blog/pino-logger)
 
