@@ -14,7 +14,7 @@ Install with `npm install logmoji`. The package exports a factory, not a logger:
 ## Blog
 
 - [Blog index](https://projects.halit.org/logmoji/blog/): Node.js logging guides
-- [Log levels explained](https://projects.halit.org/logmoji/blog/log-levels-explained.html): what debug, info, warn, error and fatal mean
+- [Log levels explained](https://projects.halit.org/logmoji/blog/log-levels-explained.html): which messages print at each level in Python, pino, winston, Log4j, .NET, Go and syslog, and why Python logging.info prints nothing
 - [Log level hierarchy](https://projects.halit.org/logmoji/blog/log-level-hierarchy.html): severity order, syslog vs pino numbering, thresholds
 - [Pino logger](https://projects.halit.org/logmoji/blog/pino-logger.html): pino setup, levels, child loggers, pino-pretty, redaction
 - [Winston logger](https://projects.halit.org/logmoji/blog/winston-logger.html): winston setup, levels, formats and transports
